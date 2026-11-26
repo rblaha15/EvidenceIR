@@ -1,11 +1,12 @@
 import { dateFromISO, dayISO } from '$lib/helpers/date';
-import { type GetPdfData } from '$lib/pdf/pdf';
+import { isNewWarranties } from '$lib/helpers/prices';
+import { type GetPdfData, type GetPdfSourceFileName } from '$lib/pdf/pdf';
 import { endUserName, irType, typBOX } from '$lib/helpers/ir';
 import { cascadePumps } from '$lib/forms/IN/infoIN';
 import { get } from '$lib/translations';
 import ares, { regulusCRN } from '$lib/helpers/ares';
 
-export const pdfUPTL: GetPdfData<'UPTL'> = async ({ data, t, addDoc, fetch, lang }) => {
+const pdfUPTL: GetPdfData<'UPT'> = async ({ data, t, addDoc, fetch, lang }) => {
     const { IN, UP: { TC: UP, dateTC } } = data;
     if (!UP) throw new Error("UP TC not filled");
     const tu = t.tc;
@@ -77,6 +78,12 @@ export const pdfUPTL: GetPdfData<'UPTL'> = async ({ data, t, addDoc, fetch, lang
         Text45: get(tu, UP.uvadeni.typZaruky!),
         Text46: UP.uvadeni.typZaruky?.includes('extendedWarranty') ?? false ? UP.uvadeni.zaruka ? tu.yes : tu.no : '—',
         Text47: [cascadeText, noteText].filter(Boolean).join('\n'),
+        signature: {
+            x: 280,
+            y: 391,
+            maxWidth: 250,
+            page: 1,
+        },
     });
 };
 
@@ -169,7 +176,15 @@ const pdfUPT: GetPdfData<'UPT'> = async ({ data, t, addDoc, lang }) => {
         },
     });
 };
-export default pdfUPT;
+export default (async o => {
+    if (!!o.data.UP.dateTC && !isNewWarranties(o.data.UP.dateTC)) return pdfUPTL(o);
+    else return pdfUPT(o);
+}) satisfies GetPdfData<'UPT'>;
+
+export const pdfNameUPT: GetPdfSourceFileName<'UPT'> = async ({ data }) => {
+    if (!!data.UP.dateTC && !isNewWarranties(data.UP.dateTC)) return 'UPTL';
+    else return 'UPT';
+}
 
 export const pdfSZU: GetPdfData<'SZUB' | 'SZUS'> = async ({ data }) => ({
     Text54: dateFromISO(data.UP.dateTC || dayISO()),

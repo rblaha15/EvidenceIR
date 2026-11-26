@@ -199,7 +199,7 @@ export default (ir: IR): FormPlus<FormUPT> => ({
         }),
         preview: newInlinePdfPreviewWidget({
             pdfData: (_, c) => ({
-                type: nw(c) ? 'UPT' : 'UPTL',
+                type: 'UPT',
                 data: {
                     ...c.ir as ExistingIR,
                     UP: {

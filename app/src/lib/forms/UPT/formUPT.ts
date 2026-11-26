@@ -77,7 +77,7 @@ export interface FormUPT extends Form<ContextUPT> {
         compressorWarranty: RadioWidget<ContextUPT, `yes` | 'no'>, // only new
         zaruka: CheckboxWidget<ContextUPT>, // legacy
         note: InputWidget<ContextUPT>,
-        preview: InlinePdfPreviewWidget<ContextUPT, 'UPT' | 'UPTL'>,
+        preview: InlinePdfPreviewWidget<ContextUPT, 'UPT'>,
         createdAt: InputWidget<ContextUPT>, // only new
         createdBy: InputWidget<ContextUPT>, // only new
     },

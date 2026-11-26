@@ -179,7 +179,7 @@ export const createDocumentLinks = (
 
     if (rules.showTC(ir)) {
         add({
-            link: rules.useUPTL(ir) ? 'UPTL' : 'UPT',
+            link: 'UPT',
             disabled: rules.disableUPT(ir), name: t.tc.name,
             additionalButton: user.isRegulusOrAdmin || user.allowUPT ? getButtonUPT(t) : undefined,
             dropdownItems: user.isRegulusOrAdmin ? [getDropdownItemUPT(t, user)] : undefined,

@@ -8,7 +8,7 @@ import NN from '$lib/pdf/generators/pdfNN';
 import ZLT from '$lib/pdf/generators/pdfZLT';
 import ZLS from '$lib/pdf/generators/pdfZLS';
 import RR from '$lib/pdf/generators/pdfRR';
-import UPT, { pdfUPTL as UPTL, pdfSZU as SZU } from '$lib/pdf/generators/pdfUPT';
+import UPT, { pdfSZU as SZU, pdfNameUPT } from '$lib/pdf/generators/pdfUPT';
 import UPS from '$lib/pdf/generators/pdfUPS';
 import SP, { pdfCP as CP, pdfNameNSP, pdfNameSP, pdfNSP as NSP } from '$lib/pdf/generators/pdfSP';
 import UPF from '$lib/pdf/generators/pdfUPF';
@@ -42,8 +42,6 @@ type AllPdf = {
     NNT: ''
     /** Informační list pro majitele fotovoltaické elektrárny  */
     NNF: ''
-    /** Zastaralé uvedení TČ do provozu */
-    UPTL: 'IR'
     /** Uvedení TČ do provozu */
     UPT: 'IR'
     /** Souhlas se zpracováním osobních údajů (bez vzdáleného přístupu) */
@@ -164,18 +162,9 @@ export const pdfInfo: PdfInfo = {
         supportedLanguages: ['cs'],
         title: _ => '',
     },
-    UPTL: {
-        type: 'IR',
-        pdfName: 'UPTL',
-        supportedLanguages: ['cs'],
-        title: t => t.tc.title,
-        shortTitle: t => t.tc.shortTitle,
-        getPdfData: UPTL,
-        doNotFlatten: true,
-    },
     UPT: {
         type: 'IR',
-        pdfName: 'UPT',
+        pdfName: pdfNameUPT,
         supportedLanguages: ['cs'],
         title: t => t.tc.title,
         shortTitle: t => t.tc.shortTitle,
