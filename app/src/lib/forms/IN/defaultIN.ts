@@ -512,8 +512,6 @@ export default (): FormPlus<FormIN> => ({
                 if (v.first == 'Thermona') {
                     c.v.ir.chceVyplnitK = ['heatPump'];
                     c.f.ir.chceVyplnitK.onValueSet(c, c.v.ir.chceVyplnitK);
-                    c.v.tc.typ = 'airToWater';
-                    c.v.tc.model = 'airTHERM 10' as HeatPump;
                 }
                 if (doesNotSupportHeatPumps(v.first) && v.second) {
                     c.v.ir.typ = { ...v, second: null };
@@ -521,6 +519,8 @@ export default (): FormPlus<FormIN> => ({
                 if (v.first == 'ctc') {
                     c.v.ir.chceVyplnitK = ['heatPump'];
                     c.f.ir.chceVyplnitK.onValueSet(c, c.v.ir.chceVyplnitK);
+                    c.v.tc.typ = 'airToWater';
+                    c.v.tc.model = 'airTHERM 10' as HeatPump;
                 }
                 if (v.first == 'other') {
                     c.v.fve.typ = 'DG-450-B';
@@ -622,6 +622,16 @@ export default (): FormPlus<FormIN> => ({
                     c.v.tc.typ = null;
                     c.v.tc.pocet = 0;
                 } else {
+                    if (c.v.ir.typ.second == 'RTC')
+                        c.v.tc.typ = 'airToWater';
+                    if (c.v.ir.typ.second == 'CTC')
+                        c.v.tc.typ = 'airToWater';
+                    if (c.v.ir.typ.second == 'EcoHeat')
+                        c.v.tc.typ = 'groundToWater';
+                    if (c.v.ir.typ.first == 'Thermona') {
+                        c.v.tc.typ = 'airToWater';
+                        c.v.tc.model = 'airTHERM 10' as HeatPump;
+                    }
                     c.v.tc.pocet = 1;
                 }
                 if (!v.includes('solarCollector')) {
