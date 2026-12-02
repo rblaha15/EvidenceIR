@@ -82,7 +82,7 @@ export const generatePdf = async <P extends Pdf>(
     const t = getTranslations(lang);
 
     const pdfSourceFileName = typeof args.pdfName == 'string' ? args.pdfName : await args.pdfName({ ...o, t, data, lang });
-    const formLocation = `/pdf/${pdfSourceFileName}_${lang}.pdf`;
+    const formLocation = `/pdf/${lang}/${pdfSourceFileName}.pdf`;
     const formPdfBytes = await (await fetch(formLocation, { cache: 'reload' })).arrayBuffer();
 
     const pdfDoc = await PDFDocument.load(formPdfBytes);
