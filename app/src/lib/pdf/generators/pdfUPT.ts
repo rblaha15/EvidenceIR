@@ -94,17 +94,17 @@ const pdfUPT: GetPdfData<'UPT'> = async ({ data, t, addDoc, lang }) => {
     const pumps = cascadePumps(IN);
     const isCascade = Boolean(IN.tc.model2);
 
-    // await addDoc({
-    //     lang: lang,
-    //     link: 'NNT',
-    //     data: {},
-    // })
-
     await addDoc({
         lang: lang,
         link: UP.reg.souhlasSPristupem && UP.reg.pripojeniKInternetu != 'notConnected' ? 'SZUS' : 'SZUB',
         data: data,
     });
+
+    await addDoc({
+        lang: lang,
+        link: 'NNT',
+        data: {},
+    })
 
     const cascadeText = !isCascade ? '' : tu.cascade + '\n' + pumps
         .map(tu.pumpDetails).chunk(3)

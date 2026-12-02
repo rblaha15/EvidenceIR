@@ -248,7 +248,7 @@ export default {
         title: `Instalační a servisní protokol`,
         editSP: `Editace SP`,
         warranties: {
-            warrantyCommon: `Základní 2letá – zdarma celý zásah`,
+            warrantyCommon: `ZÁKLAD 2 – zdarma celý zásah`,
             komplet10: `KOMPLET 10 – zdarma celý zásah`,
             kompresor7: `KOMPRESOR 7 – zdarma kompresor a drivery`,
             warrantyExtended: `Prodloužená (SOL, AKU, ZAS, TČ uvedené do 1. 4. 2026) – zdarma náhradní díly`,

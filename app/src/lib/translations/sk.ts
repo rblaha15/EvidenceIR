@@ -246,7 +246,7 @@ const sk: PlainTranslations = {
         title: 'Inštalačný a servisný protokol',
         editSP: 'Úprava SP',
         warranties: {
-            warrantyCommon: 'Základná 2-ročná – zadarmo celý zásah',
+            warrantyCommon: 'ZÁKLAD 2 – zadarmo celý zásah',
             komplet10: 'KOMPLET 10 – zadarmo celý zásah',
             kompresor7: 'KOMPRESOR 7 – zadarmo kompresor a drivery',
             warrantyExtended: 'Predĺžená (SOL, AKU, ZAS, TČ uvedené do 1. 4. 2026) – zadarmo náhradné diely',
