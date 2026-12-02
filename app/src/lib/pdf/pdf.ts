@@ -165,7 +165,7 @@ export const pdfInfo: PdfInfo = {
     UPT: {
         type: 'IR',
         pdfName: pdfNameUPT,
-        supportedLanguages: ['cs'],
+        supportedLanguages: ['cs', 'de'],
         title: t => t.tc.title,
         shortTitle: t => t.tc.shortTitle,
         getPdfData: UPT,
