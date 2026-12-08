@@ -236,23 +236,17 @@ export const pdfNSP: GetPdfData<'NSP'> = async ({ data, t, lang, addDoc, pumpCou
             }[NSP.koncovyUzivatel.typ!],
             otherCompany: detectCRN(NSP.fakturace.komu.text),
         }[NSP.fakturace.komu.chosen ?? 'investor'],
-        images: signature ? [{ x: 425, y: 170, page: 0, jpg: signature, maxHeight: 60 }] : [],
-        signature: [variant == 'SP' ? {
-            x: 358,
-            y: 134,
-            maxWidth: 225,
-        } : {
-            x: 358,
-            y: 373,
-            maxWidth: 225,
-            page: 1,
-        }, {
-            x: 350,
-            y: 204,
-            maxWidth: 210,
-            page: -1,
-            condition: tax == 1.12,
-        }],
+        images: signature ? [
+            variant == 'SP'
+                ? { x: 425, y: 170, page: 0, jpg: signature, maxHeight: 60 }
+                : { x: 425, y: 410, page: 1, jpg: signature, maxHeight: 60 },
+        ] : [],
+        signature: [
+            variant == 'SP'
+                ? { x: 358, y: 134, maxWidth: 225 }
+                : { x: 358, y: 373, maxWidth: 225, page: 1 },
+            { x: 350, y: 204, maxWidth: 210, page: -1, condition: tax == 1.12 },
+        ],
     } satisfies Awaited<ReturnType<GetPdfData<'SP'>>>;
 };
 
