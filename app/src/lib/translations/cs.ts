@@ -183,7 +183,7 @@ export default {
         search: `Vyhledávání`,
         back: 'Zpět',
         appName: `SEIR`,
-        newRegistration: `Nová registrace`,
+        newRegistration: `Nová evidence`,
         independentServiceProtocol: `Nezávislý servisní protokol`,
         protocolDetails: `Podrobnosti protokolu`,
         installationDetails: 'Podrobnosti o instalaci',
