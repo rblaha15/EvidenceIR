@@ -82,6 +82,8 @@ const processRecommendations = async (
         : ir.RK.SOL?.keys() ?? [];
     const lastFilledCheck = Math.max(...filledYears.map(Number))
         .let(max => max == -Infinity ? 0 : max);
+    const millisSinceAnniversary = today.valueOf() - lastOrThisAnniversary.valueOf();
+    const daysSinceAnniversary = Math.floor(millisSinceAnniversary / millisOfDay);
 
     console.log('Processing recommendations', {
         irid,
@@ -95,21 +97,19 @@ const processRecommendations = async (
         nextAnniversary,
         yearOfNextCheck,
         lastFilledCheck,
+        daysSinceAnniversary,
     });
 
     if (settings.state == 'waiting') {
-        const millisSinceAnniversary = today.valueOf() - lastOrThisAnniversary.valueOf();
-        const daysSinceAnniversary = Math.floor(millisSinceAnniversary / millisOfDay);
-
         if (daysSinceAnniversary >= 333 && lastFilledCheck < yearOfNextCheck) {
             await sendRecommendation({ ir, irid, settings, type, fetch });
         }
     } else if (settings.state == 'sentRecommendation') {
-        if (anniversaryThisYear <= today) {
+        if (daysSinceAnniversary < 300) {
             await ignoreThisYear({ ir, irid, settings, type });
         }
     } else if (settings.state == 'sentRequest') {
-        if (anniversaryThisYear <= today) {
+        if (daysSinceAnniversary < 300) {
             if (lastFilledCheck <= yearOfNextCheck - 2) {
                 await sendReminder({ ir, irid, settings, type, fetch });
             }
