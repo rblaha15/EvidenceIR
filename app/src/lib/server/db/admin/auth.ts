@@ -23,6 +23,11 @@ export const checkUserByEmail = (email: string) => userCollection
         projection: { id: 0 },
     }).then(Boolean);
 
+export const getUserByEmail = (email: string) => userCollection
+    .findOne({ email: email }, {
+        projection: { id: 0 },
+    }) as Promise<User | null>;
+
 
 export const removeUsers = async (preserveEmails: string[]) => userCollection
     .deleteMany({ email: { $nin: preserveEmails }, role: 'user' }); // Do not delete admin accounts

@@ -11,6 +11,7 @@ import type { IR } from '$lib/data';
 import { cascadePumps } from '$lib/forms/IN/infoIN';
 import { nowISO } from '$lib/helpers/date';
 import type { User } from '$lib/server/auth';
+import { getUserByEmail } from '$lib/server/db/admin/auth';
 import { getAllIRs, setCreatedIRBy, setGrantedCommission } from '$lib/server/db/admin/general';
 import { getCompanyByCRN } from '$lib/server/db/arrays';
 import { getLoyaltyProgramData, setLoyaltyProgramData } from '$lib/server/db/loyaltyProgram';
@@ -106,6 +107,8 @@ export const addPointsTransaction = async (
     data: Omit<StandardLoyaltyProgramPointsTransaction, 'addition'> & { multiplier?: number; } | OtherLoyaltyProgramPointsTransaction,
     userEmail: string,
 ) => {
+    const user = await getUserByEmail(userEmail);
+    if (!user || checkIsRegulusOrAdmin(user)) return
     const current = await getLoyaltyProgramData(userEmail);
     const transaction: LoyaltyProgramPointsTransaction = data.type == 'other' ? data : {
         ...data.omit('multiplier'), addition: loyaltyPointRewards[data.type] * (data.multiplier ?? 1),
