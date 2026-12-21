@@ -105,6 +105,10 @@
     let hideWarning = $state(false);
 
     onMount(arrays.trySyncArrays)
+
+    onMount(() => {
+        document.documentElement.lang = data.languageCode;
+    });
 </script>
 
 <svelte:window onunhandledrejection={handleError} />
