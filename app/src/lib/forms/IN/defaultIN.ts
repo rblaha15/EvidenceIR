@@ -115,10 +115,18 @@ export const companiesData = <C extends CompaniesFormContext<C>>(): FormPlus<Com
         ico: newInputWidget({
             label: t => t.in.crnToARES,
             onError: t => t.wrong.crn,
-            regex: /^\d{8}(\d{2})?$/,
-            maskOptions: {
-                mask: `00000000[00]`,
-            },
+            regex: /^\d{8}|CZ\d{8}|SK\d{8}|DE\d{10}$/,
+            maskOptions: c => ({
+                mask: c.v.montazka.ico.startsWith('C')
+                    ? `CZ00000000`
+                    : c.v.montazka.ico.startsWith('S')
+                        ? `SK00000000`
+                        : c.v.montazka.ico.startsWith('D')
+                            ? `DE0000000000`
+                            : c.v.montazka.ico
+                                ? `00000000`
+                                : `**0000000000`,
+            }),
             required: false, showInXML: true,
             show: c => c.v.montazka.company?.crn != unknownCRN,
         }),
@@ -191,10 +199,18 @@ export const companiesData = <C extends CompaniesFormContext<C>>(): FormPlus<Com
         ico: newInputWidget({
             label: t => t.in.crnToARES,
             onError: t => t.wrong.crn,
-            regex: /^\d{8}(\d{2})?$/,
-            maskOptions: {
-                mask: `00000000[00]`,
-            }, showInXML: true,
+            regex: /^\d{8}|CZ\d{8}|SK\d{8}|DE\d{10}$/,
+            maskOptions: c => ({
+                mask: c.v.uvedeni.ico.startsWith('C')
+                    ? `CZ00000000`
+                    : c.v.uvedeni.ico.startsWith('S')
+                        ? `SK00000000`
+                        : c.v.uvedeni.ico.startsWith('D')
+                            ? `DE0000000000`
+                            : c.v.uvedeni.ico
+                                ? `00000000`
+                                : `**0000000000`,
+            }), showInXML: true,
             show: c => c.v.uvedeni.company?.crn != unknownCRN,
         }),
         chosen: newTextWidget({
