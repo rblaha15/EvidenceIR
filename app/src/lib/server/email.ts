@@ -75,7 +75,11 @@ export const sendEmail = async (message: ServerEmailMessage) => {
     const raw = await mail.build();
 
     const response = await transporter.sendMail({ envelope, raw } as Options);
-    if (ENABLE_IMAP) await imap.append('Odesláno ze SEIR', raw, ['\\Seen']);
+    try {
+        if (ENABLE_IMAP) await imap.append('Odesláno ze SEIR', raw, ['\\Seen']);
+    } catch (error) {
+        console.error(error);
+    }
     // if (ENABLE_IMAP) setTimeout(checkForUndeliveredEmails, 60_000);
 
     return response;
